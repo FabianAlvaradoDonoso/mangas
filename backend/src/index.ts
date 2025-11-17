@@ -1,5 +1,6 @@
 import express from 'express'
-import helmet from 'helmet'
+import { default as helmetMiddleware } from 'helmet'
+
 import cors from 'cors'
 import dotenv from 'dotenv'
 import mangaRoutes from './routes/manga'
@@ -15,7 +16,7 @@ const app = express()
 const PORT = process.env.PORT || 8000
 
 // Middleware
-app.use(helmet())
+app.use(helmetMiddleware())
 app.use(
   cors({
     origin: process.env.FRONTEND_URL || 'http://localhost:3000',
